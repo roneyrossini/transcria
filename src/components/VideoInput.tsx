@@ -1,13 +1,24 @@
 import { useState } from "react";
-import { ArrowRight, Link } from "lucide-react";
+import { ArrowRight, Link, Loader2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 
 export function VideoInput() {
   const [url, setUrl] = useState("");
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!url.trim()) return;
-    alert(`Processando: ${url}`);
+
+    if (!isAuthenticated) {
+      navigate("/login");
+      return;
+    }
+
+    // Redirect to dashboard with the URL pre-filled via state
+    navigate("/dashboard", { state: { url } });
   };
 
   return (
